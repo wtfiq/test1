@@ -23,16 +23,25 @@
 
   // Generated artwork, used wherever content.js has no image.
   const art = seed => {
-    const r = rng(seed * 7919 + 13), h = Math.floor(r() * 360), kind = seed % 4, n = 9 + Math.floor(r() * 8);
+    const r = rng(seed * 7919 + 13), h = 165 + Math.floor(r() * 110), kind = seed % 4, W = 1200, H = 900;
+    const c = (l, s = 55) => `hsl(${h} ${s}% ${l}%)`, line = (x1, y1, x2, y2, l, w = 2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c(l)}" stroke-width="${w}"/>`;
+    const node = (x, y, s, l) => `<rect x="${x - s}" y="${y - s}" width="${s * 2}" height="${s * 2}" fill="${c(8)}" stroke="${c(l)}" stroke-width="3"/><rect x="${x - s / 3}" y="${y - s / 3}" width="${s / 1.5}" height="${s / 1.5}" fill="${c(l)}"/>`;
     let m = "";
-    for (let i = 0; i < n; i++) {
-      const t = i / n, c = `hsl(${h + t * 50} ${30 + t * 35}% ${12 + t * 55}%)`;
-      m += kind === 0 ? `<circle cx="600" cy="${900 - t * 350}" r="${620 * (1 - t)}" fill="${c}"/>`
-        : kind === 1 ? `<rect x="${t * 1200}" y="${Math.abs(t - .5) * 900}" width="${1200 / n - 6}" height="900" fill="${c}"/>`
-        : kind === 2 ? `<path d="M0 ${200 + t * 700}Q300 ${t * 500 + r() * 300} 600 ${200 + t * 650}T1200 ${150 + t * 700}V900H0Z" fill="${c}"/>`
-        : `<rect x="${600 - 560 * (1 - t)}" y="${450 - 400 * (1 - t)}" width="${1120 * (1 - t)}" height="${800 * (1 - t)}" fill="${c}" transform="rotate(${t * 40} 600 450)"/>`;
+    if (kind === 0) { // spine and leaf
+      const top = 2 + Math.floor(r() * 3), low = 5 + Math.floor(r() * 3), at = (i, n) => W * (i + 1) / (n + 1);
+      for (let i = 0; i < top; i++) for (let k = 0; k < low; k++) m += line(at(i, top), 260, at(k, low), 600, 22 + r() * 40);
+      for (let k = 0; k < low; k++) { for (const o of [-28, 0, 28]) m += line(at(k, low), 600, at(k, low) + o, 740, 28) + `<circle cx="${at(k, low) + o}" cy="740" r="8" fill="${c(48)}"/>`; m += node(at(k, low), 600, 30, 55); }
+      for (let i = 0; i < top; i++) m += node(at(i, top), 260, 44, 72);
+    } else if (kind === 1) { // security zones
+      for (let k = 6; k > 0; k--) { const R = k * 66, a = r() * 6.28; m += `<circle cx="600" cy="450" r="${R}" fill="${c(5 + (6 - k) * 3)}" stroke="${c(24 + (6 - k) * 9)}" stroke-width="3" ${k % 2 ? 'stroke-dasharray="16 12"' : ""}/><circle cx="${600 + Math.cos(a) * R}" cy="${450 + Math.sin(a) * R}" r="11" fill="${c(75)}"/>`; }
+    } else if (kind === 2) { // equipment rack with port lights
+      for (let y = 0; y < 9; y++) { m += `<rect x="230" y="${110 + y * 76}" width="740" height="62" fill="${c(11)}" stroke="${c(24)}" stroke-width="2"/>`; for (let x = 0; x < 24; x++) m += `<rect x="${254 + x * 29}" y="${131 + y * 76}" width="18" height="20" fill="${c(r() < .45 ? 62 : 20)}"/>`; }
+    } else { // mesh
+      const n = Array.from({ length: 22 }, (_, i) => [140 + (i % 6) * 184 + (r() - .5) * 120, 130 + Math.floor(i / 6) * 210 + (r() - .5) * 120]);
+      n.forEach((p, i) => n.forEach((q, k) => { if (k > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 300) m += line(...p, ...q, 20 + r() * 30); }));
+      n.forEach(p => { m += r() < .25 ? node(...p, 26, 70) : `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${c(55)}"/>`; });
     }
-    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="hsl(${h} 25% 9%)"/>${m}</svg>`);
+    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="${c(6, 35)}"/>${m}</svg>`);
   };
   const img = (src, seed, alt) => `<img src="${esc(src || art(seed))}" alt="${esc(alt)}" loading="lazy">`;
 
@@ -43,13 +52,13 @@
   });
 
   /* ---------- Static markup ---------- */
-  document.title = S.name;
   $("#header").innerHTML = `<a class="c2" href="#/">${esc(S.name)}</a><a class="c1" href="mailto:${esc(S.email)}">Email${ARROW}</a><a class="c2" href="#/explorations">Explorations</a><a class="c2" href="#/information">Information</a>`;
   $("#footer").innerHTML = S.socials.map((s, i) => ext(s.url, s.label, i === 1 ? "c3" : "c2")).join("");
   $("#home").innerHTML = `
-    <div class="table"><div class="rows head"><div class="row-h dim" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:20px"><span class="c2">Name</span><span class="c1">Studio</span><span class="c2">Role</span><span class="c2">Industry</span></div></div>
-    <div class="rows">${S.projects.map(p => `<a class="row" href="#/work/${encodeURIComponent(p.slug)}"><span class="c2">${esc(p.name)}</span><span class="c1">${esc(p.studio)}</span><span class="c2">${esc(p.role)}</span><span class="c2">${esc(p.industry)}</span></a>`).join("")}</div></div>
-    <div class="carousel"><div class="ctop"><span>Selected Work</span><span id="count"></span></div><div class="track">${S.projects.map((p, i) => `<a class="card" href="#/work/${encodeURIComponent(p.slug)}"><div class="in"><div class="pic">${img(p.image, i + 1, "")}</div><div class="cap"><span>${esc(p.name)}</span><span class="dim">View Case Study</span></div></div></a>`).join("")}</div></div>`;
+    <div class="table"><div class="rows head"><div class="row-h dim" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:20px"><span class="c2">Name</span><span class="c1">Client</span><span class="c2">Role</span><span class="c2">Industry</span></div></div>
+    <div class="rows">${S.projects.map(p => `<a class="row" href="#/work/${encodeURIComponent(p.slug)}"><span class="c2">${esc(p.name)}</span><span class="c1">${esc(p.client)}</span><span class="c2">${esc(p.role)}</span><span class="c2">${esc(p.industry)}</span></a>`).join("")}</div></div>
+    <div class="intro"><h1>${esc(S.title)}</h1><p class="dim">${esc(S.tagline)}</p></div>
+    <div class="carousel"><div class="ctop"><div><p class="who">${esc(S.name)}</p><p>${esc(S.title)}</p></div><span id="count"></span></div><div class="track">${S.projects.map((p, i) => `<a class="card" href="#/work/${encodeURIComponent(p.slug)}"><div class="in"><div class="pic">${img(p.image, i + 1, "")}</div><div class="cap"><span>${esc(p.name)}</span><span class="dim">${p.client ? esc(p.client) + " / " : ""}View</span></div></div></a>`).join("")}</div></div>`;
   $("#information").innerHTML = `
     <div class="toc"><p class="dim">Contents</p><nav>${S.information.map(s => `<button>${esc(s.title)}</button>`).join("")}<span class="bar"></span></nav></div>
     <div class="prose">${S.information.map(s => `<section class="${s.compact ? "compact" : ""}"><h2>${esc(s.title)}</h2>${s.items.map((t, i) => {
@@ -98,7 +107,7 @@
     const p = S.projects[i], n = S.projects[(i + 1) % S.projects.length];
     if (current < 0) lastFocus = document.activeElement;
     current = i;
-    const meta = [["Studio", esc(p.studio)], ["Role", esc(p.role)], ["Site", p.site ? ext(p.site, "View Live") : ""], ["Industry", esc(p.industry)]].filter(m => m[1]);
+    const meta = [["Client", esc(p.client)], ["Role", esc(p.role)], ["Site", p.site ? ext(p.site, "View Live") : ""], ["Industry", esc(p.industry)]].filter(m => m[1]);
     panel.innerHTML = `<button class="handle" aria-label="Close case study"></button><div class="phead"><span>${esc(p.name)}</span><span>Case Study</span></div>
       <div class="pintro"><h1>${esc(p.name)}</h1><div class="pbody">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}<dl class="meta">${meta.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join("")}</dl></div></div>
       ${[p.image, ...p.gallery].map((g, k) => `<div class="shot">${img(g, k ? (i + 1) * 100 + k : i + 1, `${p.name}, image ${k + 1}`)}</div>`).join("")}
@@ -199,7 +208,7 @@
           g.stroke();
         } else {
           const iw = 1.3 * f, ih = iw / it.ar, u = X + (it.x - ox) * f - iw / 2, v = Y + (it.y - oy) * f - ih / 2;
-          g.globalAlpha = focus < 0 ? fog : i === focus ? 1 : fog * .15;
+          g.globalAlpha = focus < 0 ? Math.min(1, fog * 2.2) : i === focus ? 1 : fog * .15;
           if (it.tex) g.drawImage(it.tex, u, v, iw, ih); else { g.fillStyle = "#1c1c1c"; g.fillRect(u, v, iw, ih); }
           hits.push([u / W, v / H, iw / W, ih / H, i]);
         }
@@ -263,11 +272,12 @@
     view = nextView; contact.hidden = true;
     if (i >= 0) openCase(i); else closeCase();
     ["home", "information", "explorations"].forEach(v => $("#" + v).hidden = v !== view);
+    $(".intro").hidden = i >= 0;
     $("#header").hidden = $("#footer").hidden = view === "explorations";
     $$("#header a").forEach(a => a.getAttribute("href") === "#/" + view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     $$(".row").forEach((a, k) => a.classList.toggle("on", k === i));
     document.documentElement.classList.toggle("snap", view === "home");
-    document.title = (i >= 0 ? S.projects[i].name + " | " : view !== "home" ? view[0].toUpperCase() + view.slice(1) + " | " : "") + S.name;
+    document.title = (i >= 0 ? S.projects[i].name + " | " : view !== "home" ? view[0].toUpperCase() + view.slice(1) + " | " : "") + S.name + (view === "home" && i < 0 ? ", " + S.title : "");
     if (changed) scrollTo(0, view === "home" ? homeY : 0);
     view === "information" ? portrait.start() : portrait.stop();
     view === "explorations" ? setMode(mode) : tunnel.stop();

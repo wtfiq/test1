@@ -27,6 +27,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .row::after,.toc .bar{content:"";position:absolute;inset:0;background:var(--fg);mix-blend-mode:difference;pointer-events:none}
 .row::after{transform:translateY(var(--from,101%));transition:transform .35s var(--ease)}
 .row:hover::after,.row:focus-visible::after,.row.on::after{transform:none}
+.intro{position:fixed;top:72px;right:var(--pad);width:calc((100% - 40px - 220px)/12*5 + 80px)}.intro h1{font:inherit;margin-bottom:8px}
 .carousel{display:none}
 
 /* Case study */
@@ -78,7 +79,8 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 
 @media (max-width:1023px){
   body{font-size:16px;line-height:21px}
-  #header,#footer,.table,.toc{display:none}
+  #header,#footer,.table,.toc,.intro{display:none}
+  .who{color:var(--fg)}
   .arrow{width:12px;height:12px}
   html.snap{scroll-snap-type:y mandatory}
   .carousel{display:block}

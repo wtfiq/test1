@@ -1,59 +1,66 @@
-// EDIT THIS FILE to make the site yours. Everything here is placeholder text.
+// EDIT THIS FILE to change what the site says.
+// Anything marked "Sample" is an example, not real work. Replace it with your own.
 // To use your own pictures, put them in the images folder and set, for example,
 //   image: "images/my-photo.jpg"      (leave image out to get generated artwork)
 window.SITE = {
-  name: "Your Name",
-  email: "hello@example.com",
+  name: "Afiq",
+  title: "Senior Network and Security Engineer",
+  tagline: "Dedicated Network Engineer!",
+  email: "afiqazmi.work11@gmail.com",
   portrait: "", // e.g. "images/me.jpg" - a photo on a dark background works best
   socials: [
-    { label: "GitHub", icon: "github", url: "https://github.com/" },
-    { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/" },
-    { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/" },
+    { label: "GitHub", icon: "github", url: "https://github.com/wtfiq" },
+    { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/muhammad-afiq-azmi-547a05193" },
   ],
   projects: [
-    ["Project One", "", "Design, Engineering", "Technology"],
-    ["Project Two", "Studio A", "Design, Brand", "Finance, Startup"],
-    ["Project Three", "Studio A", "Design, Engineering", "E-commerce, Home"],
-    ["Project Four", "Studio B", "Brand", "E-commerce, Jewelry"],
-    ["Project Five", "Studio B", "Design", "Fashion"],
-    ["Project Six", "Studio A", "Design, Engineering", "Food, Luxury"],
-    ["Project Seven", "", "Partner", "Branding, Digital"],
-    ["Project Eight", "Studio B", "Design", "Merchandise"],
-    ["Project Nine", "Studio A", "Engineering", "Healthcare"],
-    ["Project Ten", "", "Software", "Photography"],
-  ].map(([name, studio, role, industry]) => ({
-    name, studio, role, industry,
-    site: "", // link to the live project
-    text: [
-      "Placeholder: say who this project was for and what problem it solved.",
-      "Placeholder: explain what you did, how you approached it and what changed as a result.",
-    ],
+    ["Office Network Refresh", "Network Design", "Corporate",
+      "Replacing ageing switches and wireless across a multi-floor office without interrupting the working day.",
+      "This page would cover the starting point, the new design, how the move was staged and what improved."],
+    ["Firewall Migration", "Network Security", "Finance",
+      "Moving from an old firewall to a new platform, and cleaning up years of unused rules on the way.",
+      "This page would cover the rule review, the test plan, the cutover and the rollback plan."],
+    ["Branch SD-WAN Rollout", "Network Engineering", "Retail",
+      "Connecting branch sites over SD-WAN so that each one has more than one path to the applications it needs.",
+      "This page would cover the pilot site, the standard template and how the remaining branches followed."],
+    ["Network Segmentation", "Security Architecture", "Healthcare",
+      "Splitting a flat network into zones so that a problem in one area can't spread freely to the others.",
+      "This page would cover how systems were grouped, which traffic was allowed and how it was tested."],
+    ["Secure Remote Access", "Network Security", "Services",
+      "Giving staff safe access from anywhere with multi-factor sign-in and access limited to what each role needs.",
+      "This page would cover the access policy, the rollout to users and the support plan."],
+    ["Monitoring and Alerts", "Operations, Automation", "Technology",
+      "Bringing device health, logs and alerts into one place so that issues are seen before users report them.",
+      "This page would cover what is monitored, how alerts were tuned and what was automated."],
+  ].map(([name, role, industry, what, how]) => ({
+    name, client: "Sample", role, industry,
+    site: "", // link to more details, if there is one
+    text: ["Sample project, shown as an example.", what, how],
     image: "",
     gallery: ["", "", ""], // image paths; an empty one shows generated artwork
   })),
-  explorations: Array.from({ length: 20 }, (_, i) => ({ name: "Exploration " + (i + 1), image: "" })),
+  explorations: [
+    "Spine and Leaf", "Zero Trust", "BGP", "OSPF", "VXLAN", "Segmentation", "SD-WAN", "Next-Gen Firewall", "IPsec VPN", "Load Balancing",
+    "Wireless", "Network Access Control", "Intrusion Prevention", "DNS Security", "IPv6", "Quality of Service", "High Availability", "Network Automation", "Packet Analysis", "Observability",
+  ].map(name => ({ name, image: "" })),
   information: [
     { title: "Bio", items: [
-      "Placeholder: introduce yourself in a few sentences. What do you do, and what do you care about?",
-      "Placeholder: tell the story of how you got here, including where you studied, worked or learned your craft.",
-      "Placeholder: describe the kind of work you take on and who you have done it for.",
-      "Placeholder: finish with what you are doing today.",
+      "I'm Afiq, a Senior Network and Security Engineer.",
+      "Dedicated Network Engineer!",
+      "To talk about a role or a project, email me or find me on LinkedIn.",
     ] },
-    { title: "Manifesto", numbered: true, items: [
-      "Placeholder: a belief that guides your work.",
-      "Placeholder: something you will not compromise on.",
-      "Placeholder: what good work means to you.",
-      "Placeholder: what you want people to feel.",
+    { title: "Principles", numbered: true, items: [
+      "Sample: Keep it simple. A network that is easy to understand is easier to secure and to fix.",
+      "Sample: Security belongs in the design, not on top of it.",
+      "Sample: Plan the way back before making the change.",
+      "Sample: If it isn't documented, it isn't finished.",
     ] },
-    { title: "Awards", compact: true, items: [
-      { text: "Award or mention one", url: "" },
-      { text: "Award or mention two", url: "" },
-      { text: "Award or mention three", url: "" },
+    { title: "Skills", compact: true, items: [
+      "Sample: Routing and switching", "Sample: Firewalls and VPN", "Sample: Network segmentation", "Sample: Wireless",
+      "Sample: Monitoring and troubleshooting", "Sample: Automation",
     ] },
-    { title: "Thoughts", items: [
-      "Date: Placeholder for a short note or idea you want to share.",
-      "Date: Placeholder for another note. Add as many of these as you like.",
-      "Date: Placeholder for a third note, perhaps something you learned recently.",
+    { title: "Notes", items: [
+      "Sample: A short note about something you learned at work.",
+      "Sample: Another note, such as a tool you like or a problem you solved.",
     ] },
   ],
 };

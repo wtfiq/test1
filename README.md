@@ -1,6 +1,6 @@
-# Portfolio
+# Afiq: Senior Network and Security Engineer
 
-A minimal dark portfolio with a work list, case studies, a 3D explorations space and an information page. It is plain HTML, CSS and JavaScript, with no build step. It runs on Cloudflare.
+A personal site: a minimal dark portfolio with a work list, case studies, a 3D explorations space and an information page. It is plain HTML, CSS and JavaScript, with no build step. It runs on Cloudflare.
 
 ## Put it online
 
@@ -13,7 +13,7 @@ After that, every push to `main` updates the site.
 
 ## Make it yours
 
-- **Change the content:** edit `site/content.js`. All the text in it is placeholder.
+- **Change the content:** edit `site/content.js`. Anything marked "Sample" is an example to replace.
 - **Add pictures:** put them in `site/images/` and set their paths in `site/content.js`, for example `images/me.jpg`.
 - **View it on your computer:** open `site/index.html`. A custom portrait photo only shows on the live site or with `npx wrangler dev` (needs Node.js).
 
